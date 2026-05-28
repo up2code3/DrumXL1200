@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sound Player</title>
+</head>
+<body>
+  <h1>Press A, S, D, or F to play a sound</h1>
+
+  <script>
+    // Map keys to sound files
+    const sounds = {
+      'a': 'http://localhost:5000/sounds/1kick.mp3',
+      's': 'http://localhost:5000/sounds/2snr.mp3',
+      'd': 'http://localhost:5000/sounds/3hat.mp3',
+      'f': 'http://localhost:5000/sounds/4ohat.mp3',
+    };
+
+    // Listen for keydown events
+    document.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase(); // Get the pressed key
+      if (sounds[key]) {
+        playSound(sounds[key]); // Play sound if it's mapped
+      }
+    });
+
+    // Function to play sound
+    function playSound(src) {
+      const audio = new Audio(src);
+      audio.play();
+    }
+  </script>
+</body>
+</html>
+
